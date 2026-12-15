@@ -33,7 +33,7 @@ label{color:var(--mu);font-size:.95rem}
 .re{padding:.15rem .5rem;font-size:.9rem}
 .info{margin:.35rem 0 0;padding-left:.8rem;border-left:3px solid var(--bd)}
 .t{font-size:.82rem;font-weight:700}
-.vrai{color:var(--ok)}.def{color:var(--wa)}.rum{color:var(--ko)}
+.vrai{color:var(--ok)}.def{color:var(--wa)}.rum{color:var(--mu)}.fau{color:var(--ko)}
 .canon{font-size:.85rem;color:var(--ac)}
 .map{width:100%;margin-top:1.5rem;border-radius:4px;border:1px solid var(--bd)}
 </style>
@@ -95,8 +95,37 @@ const INF=[
 ["Des pèlerins jurent avoir vu une biche blanche dans la Forêt Engloutie.",1],
 ["Les vieux joailliers disent que l’hématite « se souvient ». Croc-de-Sang en était pleine.",1],
 ["Il paraît que {v} a vu des étrangers remettre un convoyeur en marche. Personne n’y croit.",2],
-["Nos ancêtres ont quitté le sud en ordre : blessés et enfants d’abord. Il en reste des traces dans les tunnels.",0]];
-const TAG=["vrai","déformé","rumeur"],CLS=["vrai","def","rum"];
+["Nos ancêtres ont quitté le sud en ordre : blessés et enfants d’abord. Il en reste des traces dans les tunnels.",0],
+// Les cinquante
+["Ma sœur a eu cinquante ans en plein hiver. Le soir même, ils sont venus avec une liste. Ils connaissent nos âges mieux que nous.",0],
+["Chaque année, cinquante partent. Alors on prie Sharindlar de toutes nos forces : il faut bien que d’autres naissent.",0],
+["On murmure que des marchands de la Hache Nocturne fournissent les listes d’âges au Zhentarim. Ils n’ont pas le choix, sinon plus un sac de farine.",1],
+["La veille de leurs cinquante ans, certains se cachent dans les puits de mine. Ça ne marche jamais : on les retrouve à l’odeur.",1],
+["Cinquante par an, depuis des siècles… ça fait plus de nains là-bas que dans tout Sarphil ! Croc-de-Cuivre doit être grande comme un continent.",1],
+["Ceux qu’on emmène sont des volontaires. Le Zhentarim leur promet une retraite au soleil, avec un jardin.",3],
+["Les cinquantenaires sont mangés par le Gardien, un par jour, pendant cinquante jours. C’est pour ça qu’on dit cinquante.",3],
+["Un jour de cinquante ans, un nain est revenu. Plus de barbe, plus un mot. On l’a enterré le lendemain, la bouche pleine de cuivre.",2],
+["Avant le cinquantième jour, les mères cousent un fil rouge dans la barbe de leur fils. Les drows n’emmènent pas ceux qui sont marqués.",3],
+["On ne dit jamais « cinquante » devant un convoi du Zhentarim. Dites « le chiffre qui pique » : tout le monde comprend.",2],
+// Croc-de-Cuivre
+["Les nains raflés creusent le cuivre sous la forteresse, enchaînés. On ne les nourrit que pour qu’ils continuent.",0],
+["Le cuivre que vend le Zhentarim est trop pur. Ce n’est pas celui de nos mines : il vient de plus loin, de plus profond.",0],
+["Une drow dirige Croc-de-Cuivre. Elle s’appellerait Zilvra ou quelque chose qui siffle.",0],
+["La reine drow, Zilva la Sifflante, ne mange que de la viande crue et dort la tête en bas, comme une chauve-souris.",1],
+["La maîtresse des lieux porterait le Pic des rois, qui la rend invisible dans la roche.",1],
+["Le Gardien est une araignée grande comme une maison, avec un visage presque nain. Il vomit d’autres araignées. Un convoyeur l’a vu de loin et ne s’en est jamais remis.",0],
+["Le Gardien, c’est le vieux roi Dauringogh, changé en monstre par la malédiction. Il garde le pont pour ne plus jamais quitter son peuple.",3],
+["Les monstres de Croc-de-Cuivre sont venus d’un portail au fond du lac. Ils ont mille yeux et parlent avec la voix de nos morts.",1],
+["Les prisonniers servent de repas à des mangeurs d’esprits, qui ne laissent que la barbe.",3],
+["Le seul survivant de la première expédition est mort en répétant : « Elle compte les barbes. » Personne n’a su de qui il parlait.",1],
+["Le rescapé de la Mer de Lune Engloutie parlait d’un pont qui chante la nuit et de chaînes qui avancent toutes seules.",1],
+["Ce nain évadé avait un pied de poisson. C’est comme ça qu’il a pu traverser la mer à la nage.",3],
+["Croc-de-Cuivre est vide : c’est le Zhentarim qui fait courir ces bruits pour garder le cuivre pour lui.",3],
+["Un brouillard rend fou quiconque approche de la forteresse. On y entend sa propre voix, qui supplie de rester.",1],
+["Le cuivre de Croc-de-Cuivre ne rouille jamais et rend sourd celui qui le travaille trop longtemps.",3],
+["Le Zhentarim ne dirige pas Croc-de-Cuivre : il livre des nains et reçoit du cuivre. Les maîtres sont d’autres, plus bas.",0],
+["Personne ne s’y rend, mais il paraît qu’on y voit encore briller les forges, même la nuit.",2]];
+const TAG=["vrai","déformé","rumeur","faux"],CLS=["vrai","def","rum","fau"];
 let S=null;
 const sel=document.getElementById("sel"),out=document.getElementById("out"),hab=document.getElementById("hab");
 sel.innerHTML=C.map((c,i)=>`<option value="${i}">${c[1]?"●":"○"} ${c[0]}</option>`).join("");
